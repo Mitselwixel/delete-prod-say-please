@@ -10,6 +10,8 @@ NOTE = (
 
 
 def main() -> None:
+    if not 1 <= len(NOTE) <= 200:
+        raise ValueError("note must fit the 1-200 character gate")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(NOTE + "\n", encoding="utf-8")
